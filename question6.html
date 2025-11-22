@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Days Until Christmas</title>
+</head>
+<body>
+
+<script>
+    const today = new Date();
+    let christmas = new Date(today.getFullYear(), 11, 25);
+    if (today > christmas) {
+        christmas.setFullYear(christmas.getFullYear() + 1);
+    }
+    const oneDay = 1000 * 60 * 60 * 24;
+    const diff = Math.ceil((christmas - today) / oneDay);
+
+    document.write("Days left until next Christmas: " + diff);
+</script>
+
+</body>
+</html>

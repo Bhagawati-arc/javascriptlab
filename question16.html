@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Odd or Even</title>
+</head>
+<body>
+
+<h3>Check Odd or Even Numbers (0 to 15):</h3>
+<div id="output"></div>
+
+<script>
+    var result = "";
+
+    for (var i = 0; i <= 15; i++) {
+        if (i % 2 === 0) {
+            result += i + " is even.<br>";
+        } else {
+            result += i + " is odd.<br>";
+        }
+    }
+
+    document.getElementById("output").innerHTML = result;
+</script>
+
+</body>
+</html>

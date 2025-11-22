@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clone & Delete Table Row</title>
+    <style>
+        table { border-collapse: collapse; width: 600px; margin-top: 20px; }
+        th, td { border: 1px solid #000; padding: 10px; }
+        button { padding: 8px 12px; margin-top: 10px; cursor: pointer; }
+        .trash {
+            color: red;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Clone & Remove Table Row Example</h2>
+
+<button onclick="addNewRow()">Add New Row</button>
+
+<table id="myTable">
+    <tr>
+        <th>S.N</th>
+        <th>Product</th>
+        <th>Price</th>
+    </tr>
+
+    <tr class="row">
+        <td> <input type="text"></td>
+        <td><input type="text" placeholder="Enter product Name"></td>
+        <td><input type="number" placeholder="Enter price"></td>
+        <td><span class="trash" placeholder="Action" onclick="removeRow(this)">🗑️</span></td>
+    </tr>
+</table>
+
+<script>
+    function addNewRow() {
+        let table = document.getElementById("myTable");
+
+        let lastRow = table.rows[table.rows.length - 1];
+        let clone = lastRow.cloneNode(true);
+        let inputs = clone.getElementsByTagName("input");
+        for (let i of inputs) {
+            i.value = "";
+        }
+        table.appendChild(clone);
+    }
+    function removeRow(btn) {
+        let row = btn.parentNode.parentNode;
+        if (row.rowIndex === 0) return;
+
+        row.remove();
+    }
+
+</script>
+
+</body>
+</html>

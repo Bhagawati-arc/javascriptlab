@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Calculator</title>
+
+<style>
+    body{
+        font-family: Arial;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #f3f3f3;
+    }
+    .calculator{
+        width: 260px;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #aaa;
+    }
+    input{
+        width: 100%;
+        height: 50px;
+        font-size: 22px;
+        margin-bottom: 10px;
+        padding: 5px;
+        text-align: right;
+    }
+    .buttons button{
+        width: 60px;
+        height: 50px;
+        font-size: 20px;
+        margin: 5px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background: #e0e0e0;
+    }
+    .buttons button:hover{
+        background: #c8c8c8;
+    }
+    .equal{
+        background: #4CAF50 !important;
+        color: white;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" disabled>
+
+    <div class="buttons">
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button onclick="press('/')">/</button>
+
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button onclick="press('*')">*</button>
+
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button onclick="press('-')">-</button>
+
+        <button onclick="press('0')">0</button>
+        <button onclick="press('.')">.</button>
+        <button onclick="clearDisplay()">C</button>
+        <button onclick="press('+')">+</button>
+
+        <button class="equal" style="width: 240px" onclick="calculate()">=</button>
+    </div>
+
+</div>
+
+<script>
+    function press(value){
+        document.getElementById("display").value += value;
+    }
+
+    function clearDisplay(){
+        document.getElementById("display").value = "";
+    }
+
+    function calculate(){
+        try {
+            let result = eval(document.getElementById("display").value);
+            document.getElementById("display").value = result;
+        } catch (error){
+            document.getElementById("display").value = "Error";
+        }
+    }
+</script>
+
+</body>
+</html>

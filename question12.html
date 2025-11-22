@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>checking Array</title>
+</head>
+<body>
+    <h3>Check if input is array or not</h3>
+    <label>Enter Something</label>
+    <input type="text" id="value" placeholder="Example:[1,2,3]"><br><br>
+    <button onclick="checkingArray()">Check</button>
+    <h3 id="result"></h3>
+    <script>
+        function checkingArray() {
+            let input = document.getElementById("value").value;
+            try{
+                let prased = JSON.parse(input);
+                if (Array.isArray(prased)) {
+                    document.getElementById("result").innerHTML = "It is an Array.";
+
+                }
+                else {
+                    document.getElementById("result").innerHTML = "It is not an Array.";
+                }
+
+            }
+            catch (e) {
+                document.getElementById("result").innerHTML = "Invalid input. Not an array";
+            }
+        }
+    </script>
+    
+</body>
+</html>

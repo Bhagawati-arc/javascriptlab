@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>First Letter Uppercase</title>
+</head>
+<body>
+
+<h2>Convert First Letter to Uppercase</h2>
+
+<input type="text" id="textInput" placeholder="Enter a string">
+<button onclick="convert()">Convert</button>
+
+<p><strong>Output:</strong> <span id="result"></span></p>
+
+<script>
+function convert() {
+    let str = document.getElementById("textInput").value;
+
+    if (str.length === 0) {
+        document.getElementById("result").textContent = "";
+        return;
+    }
+
+    let output = str.charAt(0).toUpperCase() + str.slice(1);
+    document.getElementById("result").textContent = output;
+}
+</script>
+
+</body>
+</html>

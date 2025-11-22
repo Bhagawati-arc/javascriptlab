@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Next Weekend Dates</title>
+</head>
+<body>
+
+<h3>Next Weekend Dates:</h3>
+<p id="weekend"></p>
+
+<script>
+    function getNextWeekendDates(fromDate) {
+        var date = new Date(fromDate);
+        var day = date.getDay();
+
+        var saturday = new Date(date);
+        var sunday = new Date(date);
+        saturday.setDate(date.getDate() + ((6 - day + 7) % 7));
+        sunday.setDate(saturday.getDate() + 1);
+
+        return {
+            saturday: saturday.toDateString(),
+            sunday: sunday.toDateString()
+        };
+    }
+    var weekend = getNextWeekendDates(new Date());
+
+    document.getElementById("weekend").innerHTML = 
+        "Next Saturday: " + weekend.saturday + "<br>" +
+        "Next Sunday: " + weekend.sunday;
+</script>
+
+</body>
+</html>

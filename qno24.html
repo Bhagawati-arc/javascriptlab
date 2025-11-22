@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dog Object Example</title>
+</head>
+<body>
+
+<h2>Dog Object Example (Check Console)</h2>
+<p>Open the browser console to see the output.</p>
+
+<script>
+    let dog = {};
+
+    console.log("Empty dog object:", dog);
+    dog.name = "panda";
+    dog.legs = 4;
+    dog.color = "Brown";
+    dog.age = 5;
+    dog.bark = function () {
+        return "woof woof";
+    };
+    console.log("Dog Name:", dog.name);
+    console.log("Legs:", dog.legs);
+    console.log("Color:", dog.color);
+    console.log("Age:", dog.age);
+    console.log("Bark Sound:", dog.bark());
+
+    dog.breed = "German Shepherd";
+    dog.getDogInfo = function () {
+        return `Name: ${this.name}, Color: ${this.color}, Age: ${this.age}, Breed: ${this.breed}`;
+    };
+    console.log("Updated dog object:", dog);
+    console.log("Dog Info:", dog.getDogInfo());
+</script>
+
+</body>
+</html>

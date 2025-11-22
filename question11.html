@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Find Smallest Number</title>
+</head>
+<body>
+
+<h2>Find Smallest Number from Array</h2>
+
+<label>Enter how many numbers you want: </label>
+<input type="number" id="count"><br><br>
+
+<button onclick="takeInput()">Submit Count</button>
+
+<div id="inputs"></div>
+
+<h3 id="result"></h3>
+
+<script>
+function takeInput() {
+    let n = document.getElementById("count").value;
+    n = parseInt(n);
+
+    let inputArea = document.getElementById("inputs");
+    inputArea.innerHTML = "";
+    for (let i = 0; i < n; i++) {
+        inputArea.innerHTML += 
+            "Enter number " + (i + 1) + 
+            ": <input type='number' id='num" + i + "'><br><br>";
+    }
+
+    inputArea.innerHTML += "<button onclick='findSmallest(" + n + ")'>Find Smallest</button>";
+}
+
+function findSmallest(n) {
+    let arr = [];
+    for (let i = 0; i < n; i++) {
+        arr[i] = parseInt(document.getElementById("num" + i).value);
+    }
+    let smallest = arr[0];
+    for (let i = 1; i < n; i++) {
+        if (arr[i] < smallest) {
+            smallest = arr[i];
+        }
+    }
+    document.getElementById("result").innerHTML =
+        "Smallest number is: " + smallest;
+}
+</script>
+
+</body>
+</html>

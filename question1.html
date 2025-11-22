@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reverse a number</title>
+</head>
+<body>
+    <h2>Reverse number will appear below</h2>
+    <p id="ans"></p>
+    <script>
+ function reverseNumber(num){
+    let reverse = 0;
+    while (num > 0)
+ {
+    let digit = num % 10;
+    reverse = reverse*10+digit;
+    num = Math.floor(num/10);
+ }
+return reverse;
+}
+document.getElementById("ans").innerHTML=reverseNumber(45678);
+    </script>
+</body>
+</html>

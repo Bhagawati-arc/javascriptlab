@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Paragraph Events</title>
+<style>
+    body {
+        font-family: Arial;
+        padding: 20px;
+    }
+
+    button {
+        margin: 5px;
+        padding: 10px 15px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    #para {
+        width: 80%;
+        font-size: 12pt;
+        padding: 15px;
+        background: lightgray;
+        border: 2px solid #444;
+        transition: 0.3s;
+    }
+</style>
+</head>
+<body>
+
+<h2>Paragraph Event Controls</h2>
+
+<p id="para">We are a human. We have to show respect towards other animal.</p>
+
+<button onclick="changeBG()">Change Page Background</button>
+<button onclick="changeParaBG()">Change Paragraph Background</button>
+<button onclick="increaseHeight()">Increase Paragraph Height</button>
+<button onclick="increaseFont()">Increase Font (+2pt)</button>
+<button onclick="decreaseFont()">Decrease Font (-2pt)</button>
+<button onclick="resetFont()">Reset Font (12pt)</button>
+<button onclick="changeTextColor()">Change Text Color</button>
+
+<script>
+    function changeBG() {
+        document.body.style.background = "#add8e6";
+    }
+
+    function changeParaBG() {
+        document.getElementById("para").style.background = "#ffe4b5";
+    }
+
+    function increaseHeight() {
+        let p = document.getElementById("para");
+        let currentHeight = parseInt(window.getComputedStyle(p).height);
+        p.style.height = currentHeight + 20 + "px";
+    }
+
+    function increaseFont() {
+        let p = document.getElementById("para");
+        let currentSize = parseInt(window.getComputedStyle(p).fontSize);
+        p.style.fontSize = (currentSize + 2) + "pt";
+    }
+
+    function decreaseFont() {
+        let p = document.getElementById("para");
+        let currentSize = parseInt(window.getComputedStyle(p).fontSize);
+        p.style.fontSize = (currentSize - 2) + "pt";
+    }
+
+    function resetFont() {
+        document.getElementById("para").style.fontSize = "12pt";
+    }
+
+    function changeTextColor() {
+        document.getElementById("para").style.color = "blue";
+    }
+</script>
+
+</body>
+</html>

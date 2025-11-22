@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Time Difference Between Two Dates</title>
+</head>
+<body>
+
+<h3>Time Difference Calculator</h3>
+
+<script>
+    function getTimeDifference(date1, date2) {
+        var d1 = new Date(date1);
+        var d2 = new Date(date2);
+        var diffMs = Math.abs(d2 - d1);
+        var days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((diffMs % (1000 * 60)) / 1000);
+
+        return {
+            days: days,
+            hours: hours,
+            minutes: minutes,
+            seconds: seconds
+        };
+    }
+    var diff = getTimeDifference("2025-11-01 08:00:00", "2025-11-03 10:30:20");
+
+    console.log("Difference: " + diff.days + " days, " + diff.hours + " hours, " + 
+                diff.minutes + " minutes, " + diff.seconds + " seconds");
+</script>
+
+</body>
+</html>

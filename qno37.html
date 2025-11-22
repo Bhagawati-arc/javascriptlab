@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cookie Manager</title>
+    <style>
+        body { font-family: Arial; margin: 30px; }
+        input { padding: 6px; margin: 5px; }
+        button { padding: 7px 12px; margin: 5px; cursor: pointer; }
+        table { margin-top: 20px; border-collapse: collapse; width: 400px; }
+        th, td { border: 1px solid black; padding: 8px; text-align: left; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+
+    <h2>Cookie Manager</h2>
+
+    <!-- Input fields -->
+    <label>Key:</label>
+    <input type="text" id="key"><br>
+
+    <label>Value:</label>
+    <input type="text" id="value"><br>
+
+    <!-- Buttons -->
+    <button onclick="setCookie()">Store Cookie</button>
+    <button onclick="readCookie()">Read Cookie</button>
+    <button onclick="deleteCookie()">Delete Cookie</button>
+    <button onclick="deleteAllCookies()">Delete All Cookies</button>
+    <button onclick="displayCookies()">Display All Cookies</button>
+
+    <h3>Output:</h3>
+    <div id="output"></div>
+
+    <script>
+        function setCookie() {
+            let key = document.getElementById("key").value;
+            let value = document.getElementById("value").value;
+
+            if (!key || !value) {
+                alert("Please enter both key and value!");
+                return;
+            }
+
+            document.cookie = key + "=" + value + "; path=/;";
+
+            alert("Cookie stored!");
+        }
+
+        function readCookie() {
+            let key = document.getElementById("key").value;
+            if (!key) {
+                alert("Enter key to read cookie!");
+                return;
+            }
+
+            let cookies = document.cookie.split("; ");
+
+            for (let c of cookies) {
+                let [k, v] = c.split("=");
+                if (k === key) {
+                    document.getElementById("output").innerHTML =
+                        `<b>${k}</b> : ${v}`;
+                    return;
+                }
+            }
+
+            document.getElementById("output").innerHTML = "Cookie not found!";
+        }
+        function displayCookies() {
+            let cookies = document.cookie.split("; ");
+
+            if (document.cookie === "") {
+                document.getElementById("output").innerHTML = "No cookies found!";
+                return;
+            }
+
+            let table = `<table>
+                            <tr><th>Key</th><th>Value</th></tr>`;
+
+            cookies.forEach(c => {
+                let [k, v] = c.split("=");
+                table += `<tr><td>${k}</td><td>${v}</td></tr>`;
+            });
+
+            table += "</table>";
+
+            document.getElementById("output").innerHTML = table;
+        }
+        function deleteCookie() {
+            let key = document.getElementById("key").value;
+            if (!key) {
+                alert("Enter key to delete cookie!");
+                return;
+            }
+
+            document.cookie = key + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            alert("Cookie deleted (if existed)");
+        }
+        function deleteAllCookies() {
+            let cookies = document.cookie.split("; ");
+
+            cookies.forEach(c => {
+                let key = c.split("=")[0];
+                document.cookie = key + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            });
+
+            alert("All cookies deleted!");
+        }
+    </script>
+
+</body>
+</html>

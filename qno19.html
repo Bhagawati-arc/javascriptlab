@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculate Age</title>
+</head>
+<body>
+
+<h2>Age Calculator</h2>
+
+<form id="ageForm">
+    <label for="birthdate">Enter your birthdate:</label>
+    <input type="date" id="birthdate" required>
+    <button type="submit">Calculate Age</button>
+</form>
+
+<p id="result"></p>
+
+<script>
+    document.getElementById("ageForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        var birthdate = new Date(document.getElementById("birthdate").value);
+        var today = new Date();
+
+        var age = today.getFullYear() - birthdate.getFullYear();
+        var monthDiff = today.getMonth() - birthdate.getMonth();
+        var dayDiff = today.getDate() - birthdate.getDate();
+
+        if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+            age--;
+        }
+
+        document.getElementById("result").innerHTML = "Your age is: " + age + " year(s).";
+    });
+</script>
+
+</body>
+</html>

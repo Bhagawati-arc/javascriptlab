@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Person Account Object</title>
+</head>
+<body>
+
+<h2>Person Account Example</h2>
+<button onclick="showAccountInfo()">Show Account Info</button>
+
+<p id="output"></p>
+
+<script>
+const personAccount = {
+    firstName: "Radhika",
+    lastName: "Shahi",
+
+    incomes: {
+        salary: 50000,
+        freelancing: 15000
+    },
+
+    expenses: {
+        rent: 12000,
+        food: 6000
+    },
+
+    totalIncome: function () {
+        let total = 0;
+        for (let i in this.incomes) {
+            total += this.incomes[i];
+        }
+        return total;
+    },
+
+    totalExpense: function () {
+        let total = 0;
+        for (let e in this.expenses) {
+            total += this.expenses[e];
+        }
+        return total;
+    },
+
+    addIncome: function (description, amount) {
+        this.incomes[description] = amount;
+    },
+
+    addExpense: function (description, amount) {
+        this.expenses[description] = amount;
+    },
+
+    accountBalance: function () {
+        return this.totalIncome() - this.totalExpense();
+    },
+
+    accountInfo: function () {
+        return `
+        Name: ${this.firstName} ${this.lastName} <br>
+        Total Income: ${this.totalIncome()} <br>
+        Total Expense: ${this.totalExpense()} <br>
+        Account Balance: ${this.accountBalance()} <br>
+        `;
+    }
+};
+function showAccountInfo() {
+    document.getElementById("output").innerHTML = personAccount.accountInfo();
+}
+</script>
+
+</body>
+</html>

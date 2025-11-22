@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sort Array</title>
+</head>
+<body>
+    <h3>Sorted Array Output</h3>
+    <p id="ans"></p>
+    <script>
+        var arr1 = [3,8,7,6,5,-4,-3,3,2,1];
+        arr1.sort(function(a,b){
+            return a-b;
+        });
+        document.getElementById("ans").innerHTML = arr1.join(",");
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,31 @@
+
+<html>
+<head>
+    <title>Color Choices</title>
+</head>
+<body>
+
+<h3>Top 3 Color Choices:</h3>
+<div id="output"></div>
+
+<script>
+    var color = ["Blue", "Green", "Red", "Orange", "Violet", "Indigo", "Yellow"];
+    var o = ["th", "st", "nd", "rd"];
+
+    var result = "";
+
+    for (var i = 0; i < 3; i++) { 
+        var pos = i + 1;
+        var suffix = (pos == 1) ? o[1] :
+                     (pos == 2) ? o[2] :
+                     (pos == 3) ? o[3] : 
+                     o[0];
+
+        result += pos + suffix + " choice is " + color[i] + ".<br>";
+    }
+
+    document.getElementById("output").innerHTML = result;
+</script>
+
+</body>
+</html>
